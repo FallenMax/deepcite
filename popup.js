@@ -219,16 +219,12 @@ function mergeCitationsIntoMarkdown(officialMarkdown, citationMap, domCitationOr
       }
     }
 
-    // If DOM has more entries than markers — trim
-    if (!sidebarIndices && domCitationOrder.length > markers.length) {
-      sidebarIndices = domCitationOrder.slice(0, markers.length);
-      mappingMethod = 'position-trimmed';
-    }
-
-    // If still no match, use what we have (best effort)
+    // A missing or extra citation can shift every following source.
     if (!sidebarIndices) {
-      sidebarIndices = domCitationOrder.slice(0, markers.length);
-      mappingMethod = 'position-partial';
+      return {
+        markdown: null,
+        error: `Citation count mismatch (${markers.length} in clipboard, ${domCitationOrder.length} on page). Expand the full report and copy it again. Clipboard unchanged.`,
+      };
     }
   }
 
